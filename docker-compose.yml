@@ -1,0 +1,64 @@
+services:
+  webdav:
+    image: hacdias/webdav@sha256:ca38f0b9d7c81bb362f45a2fba5cb993f75b351a2be6bd99103bda4dc60bccad
+    container_name: exlibris-kindle-webdav
+    command: ["-c", "/config.yml"]
+    restart: unless-stopped
+    environment:
+      WEBDAV_USER: ${WEBDAV_USER:-}
+      WEBDAV_PASSWORD: ${WEBDAV_PASSWORD:-}
+    volumes:
+      - ${WEBDAV_CONFIG_PATH:-./infra/webdav/config.yml}:/config.yml:ro
+      - ${WEBDAV_DATA_PATH:-webdav-data}:/data
+    ports:
+      - "${WEBDAV_PORT:-17562}:6065"
+
+  vocab-sync:
+    build:
+      context: ./services/vocab-sync
+      dockerfile: ${VOCAB_SYNC_DOCKERFILE:-Dockerfile}
+    image: exlibris-vocab-sync:local
+    container_name: exlibris-kindle-vocab-sync
+    pull_policy: build
+    restart: unless-stopped
+    environment:
+      APP_API_URL: ${APP_API_URL}
+      APP_API_TOKEN: ${APP_API_TOKEN}
+      GRIMMORY_OPDS_URL: ${GRIMMORY_OPDS_URL}
+      GRIMMORY_OPDS_USERNAME: ${GRIMMORY_OPDS_USERNAME}
+      GRIMMORY_OPDS_PASSWORD: ${GRIMMORY_OPDS_PASSWORD}
+      APP_AUTH_HEADER: ${APP_AUTH_HEADER:-Authorization}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-60}
+      RETRY_INTERVAL_SECONDS: ${RETRY_INTERVAL_SECONDS:-300}
+      OUTBOX_TICK_SECONDS: ${OUTBOX_TICK_SECONDS:-5}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ${WEBDAV_DATA_PATH:-webdav-data}:/data:ro
+      - ${VOCAB_SYNC_STATE_PATH:-vocab-sync-state}:/state
+    depends_on:
+      - webdav
+
+  highlights-sync:
+    build:
+      context: ./services/highlights-sync
+      dockerfile: ${HIGHLIGHTS_SYNC_DOCKERFILE:-Dockerfile}
+    image: exlibris-highlights-sync:local
+    container_name: exlibris-kindle-highlights-sync
+    pull_policy: build
+    restart: unless-stopped
+    environment:
+      SYNC_NOOK_HIGHLIGHTS: ${SYNC_NOOK_HIGHLIGHTS:-true}
+      NOOK_HIGHLIGHT_DRAWER: ${NOOK_HIGHLIGHT_DRAWER:-underscore}
+      OBSIDIAN_VAULT_PATH: ${OBSIDIAN_VAULT_PATH}
+      HIGHLIGHTS_SUBDIR: ${HIGHLIGHTS_SUBDIR:-Exlibris}
+      SHELF_API_URL: ${SHELF_API_URL:-}
+      SHELF_API_TOKEN: ${SHELF_API_TOKEN:-}
+    volumes:
+      - ${WEBDAV_DATA_PATH:-webdav-data}:/data:ro
+      - ${OBSIDIAN_VAULT_PATH}:/vault
+    depends_on:
+      - webdav
+
+volumes:
+  webdav-data:
+  vocab-sync-state:

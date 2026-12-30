@@ -1,0 +1,16 @@
+# Copy this file to infra/webdav/config.yml and set a strong password.
+# You can generate a bcrypt hash with:
+#   docker run --rm -it hacdias/webdav:latest bcrypt
+# Then paste the resulting "{bcrypt}$2a$..." string as the password below.
+
+address: 0.0.0.0
+port: 6065
+auth: true
+directory: /data
+permissions: CRUD
+
+users:
+  - username: kindle
+    password: "change-me-use-bcrypt-or-strong-password"
+    directory: /data
+    permissions: CRUD
