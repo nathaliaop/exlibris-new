@@ -56,7 +56,7 @@ def test_syncer_routes_lighten_invert_and_skips_underscore(tmp_path: Path):
     assert res1.files_removed == 0
 
     book_note = vault_dir / "Exlibris" / "Die with Zero.md"
-    rh_note = vault_dir / "Exlibris" / "rabbit_hole.md"
+    rh_note = vault_dir / "Exlibris" / "_rabbit_hole.md"
     assert book_note.exists()
     assert rh_note.exists()
 

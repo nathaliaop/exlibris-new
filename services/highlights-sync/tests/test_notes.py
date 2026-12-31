@@ -207,11 +207,11 @@ def test_keeps_a_copy_when_many_quotes_go(home: Home) -> None:
 
 
 def test_the_rabbit_hole_is_ticked_as_in_shelf(home: Home) -> None:
-    (home.root / "rabbit_hole.md").write_text("# Rabbit Hole\n\n- [x] Old thing *(01/01/2026)*\n", encoding="utf-8")
+    (home.root / "_rabbit_hole.md").write_text("# Rabbit Hole\n\n- [x] Old thing *(01/01/2026)*\n", encoding="utf-8")
     assert home.syncer.ticked() == {"old thing"}
     home.says(book("1", "Kindred: A Novel", quote("Slavery", kind="lookup", done=True), quote("Maryland", kind="lookup")))
-    text = home.text("rabbit_hole")
+    text = home.text("_rabbit_hole")
     assert "## [[Kindred A Novel|Kindred: A Novel]]" in text
     assert "- [x] Slavery" in text and "- [ ] Maryland" in text
-    assert "rabbit_hole.md" in home.copies()
+    assert "_rabbit_hole.md" in home.copies()
     assert home.syncer._sync_rabbit_hole() is False

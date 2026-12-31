@@ -92,7 +92,7 @@ Select some text, and the patch shows five buttons:
 | **Nook** | a word or an expression to learn | your flashcards |
 | **Quote** | a passage worth keeping | the note of the book in Obsidian |
 | **Note** | the same, with a thought of yours | the note of the book in Obsidian |
-| **Rabbit Hole** | something to look up later | `rabbit_hole.md`, one checklist for every book |
+| **Rabbit Hole** | something to look up later | `_rabbit_hole.md`, one checklist for every book |
 | **Translate** | KOReader's own translation | nowhere |
 
 Words you look up in the dictionary go to KOReader's Vocabulary builder, and from there to your flashcards.

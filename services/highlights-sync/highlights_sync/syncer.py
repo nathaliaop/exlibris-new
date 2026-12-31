@@ -24,7 +24,7 @@ from .renderer import (
 
 logger = logging.getLogger(__name__)
 
-RABBIT_HOLE_FILE = "rabbit_hole.md"
+RABBIT_HOLE_FILE = "_rabbit_hole.md"
 NOOK_DRAWER = "underscore"
 RABBIT_HOLE_DRAWER = "invert"
 
